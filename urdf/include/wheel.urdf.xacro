@@ -4,7 +4,28 @@
   <!-- Include component macros -->
   <xacro:include filename="$(find robotone_description)/urdf/include/robotone_inertial.urdf.xacro"/>
 
-  <xacro:macro name="wheel" params="prefix config side position">
+  <xacro:macro name="wheel" params="config side position">
+    <!-- Setup the variable name-->
+    <xacro:property name = "prefix"  value="${position}_${side}"/>
+
+    <!-- Setup the variable reflect-->
+    <xacro:if value="${prefix =='front_left'}">
+      <xacro:property name="reflect_position" value="1"/>
+      <xacro:property name="reflect_side" value="1"/>
+    </xacro:if>
+    <xacro:if value="${prefix == 'rear_left'}">
+      <xacro:property name="reflect_position" value="-1"/>
+      <xacro:property name="reflect_side" value="1"/>
+    </xacro:if> 
+    <xacro:if value="${prefix =='front_right'}">
+      <xacro:property name="reflect_position" value="1"/>
+      <xacro:property name="reflect_side" value="-1"/>
+    </xacro:if>
+    <xacro:if value="${prefix == 'rear_right'}">
+      <xacro:property name="reflect_position" value="-1"/>
+      <xacro:property name="reflect_side" value="-1"/>
+    </xacro:if> 
+
     <!-- Setup  wheel link-->
     <link name="${prefix}_wheel_link">
       <!-- If is a defined mesh-->
@@ -45,7 +66,7 @@
 
     <!-- Setup joint-->
     <joint name="${prefix}_wheel" type="continuous">
-      <origin xyz="${position * config.wheelbase/2} ${side * config.track/2} ${config.vertical_offset}" rpy="0.0 0.0 0.0"/>
+      <origin xyz="${reflect_position * config.wheelbase/2} ${reflect_side * config.track/2} ${config.vertical_offset}" rpy="0.0 0.0 0.0"/>
       <parent link="base_link"/>
       <child link="${prefix}_wheel_link"/>
       <axis xyz="0.0 1.0 0.0" rpy="0.0 0.0 0.0"/>
