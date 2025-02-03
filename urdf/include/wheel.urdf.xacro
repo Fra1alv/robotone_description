@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotone_wheel">
+
+  <!-- Include component macros -->
+  <xacro:include filename="$(find robotone_description)/urdf/include/robotone_inertial.urdf.xacro"/>
+
+  <xacro:macro name="wheel" params="prefix config side position">
+    <!-- Setup  wheel link-->
+    <link name="${prefix}_wheel_link">
+      <!-- If is a defined mesh-->
+      <xacro:if value="${config.mesh !=''}">
+        <visual>
+          <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+          <geometry>
+             <mesh filename="file://$(find robotone_description)/meshes/${config.mesh}" />
+          </geometry>
+          <material name="dark_gray" />
+        </visual>
+      </xacro:if>
+      <!-- If the mesh is empty-->
+      <xacro:if value="${config.mesh == ''}">
+        <visual>
+          <origin xyz="0.0 0.0 0.0" rpy="${PI/2} 0.0 0.0"/>
+           <geometry>
+            <cylinder radius="${config.radius}" length="${config.length}"/>
+           </geometry>
+           <material name="dark_gray"/>
+        </visual>
+      </xacro:if>
+      <!-- Call macro Inertia-->
+      <xacro:cylinder_inertia m="${config.mass}"
+                              r="${config.radius}"
+                              l="${config.length}"
+                              o_xyz="0.0 0.0 0.0"
+                              o_rpy="${PI/2.0} 0.0 0.0">
+      </xacro:cylinder_inertia>
+      <!-- Setup colision-->
+      <collision>
+        <origin xyz="0.0 0.0 0.0" rpy="${PI/2} 0.0 0.0"/>
+        <geometry>
+          <cylinder radius="${config.radius}" length="${config.length}"/>
+        </geometry>
+      </collision>    
+    </link> <!--end link-->
+
+    <!-- Setup joint-->
+    <joint name="${prefix}_wheel" type="continuous">
+      <origin xyz="${position * config.wheelbase/2} ${side * config.track/2} ${config.vertical_offset}" rpy="0.0 0.0 0.0"/>
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <axis xyz="0.0 1.0 0.0" rpy="0.0 0.0 0.0"/>
+    </joint>
+
+    <transmission name="${prefix}_wheel_transmission">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${prefix}_wheel_joint" >
+        <hardwareInterface>hardware_interface/Velocity/JointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${prefix}_motor">
+        <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+  </xacro:macro>
+
+</robot>

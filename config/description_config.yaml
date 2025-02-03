@@ -1,0 +1,20 @@
+robotone:
+  wheels:
+    radius: 0.1651 # in meters
+    length: 0.1143 # in meters
+    mass: 2.637 # in kg
+    wheelbase: 0.5120 # in meters
+    track: 0.5708 # in meters
+    vertical_offset: 0.03282 # in meters
+    mesh: "wheel.stl"
+
+  base:
+    length: 0.4
+    width: 0.3
+    height: 0.1
+    mass: 5.0
+    mesh: "base_link.stl"
+
+  sensors:
+    lidar_position: [0.0, 0.0, 0.1]
+    camera_position: [0.0, 0.1, 0.15]

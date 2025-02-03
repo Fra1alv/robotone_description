@@ -1,27 +1,37 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+<robot name="robotone" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!-- Load YAML Configuration -->
   <xacro:property name="config_file" value="$(find robotone_description)/config/description_config.yaml"/>
   <xacro:property name="description_config" value="${xacro.load_yaml(config_file)}"/>
-
-  <!-- Extract individual values from YAML -->
-  <xacro:property name="base_length" value="${description_config['robotone']['base']['length']}"/>
-  <xacro:property name="base_width" value="${description_config['robotone']['base']['width']}"/>
-  <xacro:property name="base_height" value="${description_config['robotone']['base']['height']}"/>
-  <xacro:property name="base_mass" value="${description_config['robotone']['base']['mass']}"/>
-  <xacro:property name="base_material" value="${description_config['robotone']['base']['material']}"/>
+  
+  <xacro:property name="PI" value="3.14159"/>
 
   <!-- Include component macros -->
-  <xacro:include filename="$(find robotone_description)/urdf/base.urdf.xacro"/>
-  <xacro:include filename="$(find robotone_description)/urdf/wheel.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/include/robotone_material.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/include/base.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/include/base_footprint.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/include/wheel.urdf.xacro"/>
 
-  <!-- Build the robot -->
-  <xacro:base 
-    length="${base_length}" 
-    width="${base_width}" 
-    height="${base_height}" 
-    mass="${base_mass}" 
-    material="${base_material}" />
+
+  <!-- Build the base link -->
+  <xacro:base config="${description_config['robotone']['base']}"/>
+
+  <!-- Build the base footprint-->
+  <xacro:base_footprint config="${description_config['robotone']['wheels']}"/>
+
+  <!-- Build the wheels-->
+  <!--Side: 1 = right  -1 = left
+      position: 1 = front  -1 = rear -->
+  <xacro:wheel  prefix="front_left" 
+                config="${description_config['robotone']['wheels']}"
+                side="-1"
+                position="1"/>
+  
+  <xacro:wheel  prefix="front_right" 
+                config="${description_config['robotone']['wheels']}"
+                side="1"
+                position="1"/>
+
 
 </robot>

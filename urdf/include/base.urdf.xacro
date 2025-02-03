@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotone_base">
+
+  <!-- Include component macros -->
+  <xacro:include filename="$(find robotone_description)/urdf/include/robotone_inertial.urdf.xacro"/>
+
+  <xacro:macro name="base" params="config">
+    <link name="base_link">
+    <xacro:if value="${config.mesh != ''}">  
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+           <mesh filename="file://$(find robotone_description)/meshes/${config.mesh}" />
+        </geometry>
+        <material name="blue" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${config.mesh == ''}">
+      <visual>
+        <geometry>
+          <box size="${config.length} ${config.width} ${config.height}"/>
+        </geometry>  
+        <material name="blue"/>
+      </visual>
+    </xacro:if>
+    <collision>
+      <origin  xyz="${config.length/2} 0.0 ${config.height/4}" rpy="0.0 0.0 0.0"/>  
+      <geometry>
+        <box size="${config.length} ${config.width} ${config.height/2}"/>  
+      </geometry>
+    </collision>
+    <xacro:box_inertia  m="${config.mass}"
+                        x="${config.length}"
+                        y="${config.width}"
+                        z="${config.height}">
+    </xacro:box_inertia>
+    </link>
+  </xacro:macro>
+
+</robot>
