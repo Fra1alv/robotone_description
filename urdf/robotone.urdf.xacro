@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Load YAML Configuration -->
+  <xacro:property name="config_file" value="$(find robotone_description)/config/description_config.yaml"/>
+  <xacro:property name="description_config" value="${xacro.load_yaml(config_file)}"/>
+
+  <!-- Extract individual values from YAML -->
+  <xacro:property name="base_length" value="${description_config['robotone']['base']['length']}"/>
+  <xacro:property name="base_width" value="${description_config['robotone']['base']['width']}"/>
+  <xacro:property name="base_height" value="${description_config['robotone']['base']['height']}"/>
+  <xacro:property name="base_mass" value="${description_config['robotone']['base']['mass']}"/>
+  <xacro:property name="base_material" value="${description_config['robotone']['base']['material']}"/>
+
+  <!-- Include component macros -->
+  <xacro:include filename="$(find robotone_description)/urdf/base.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/wheel.urdf.xacro"/>
+
+  <!-- Build the robot -->
+  <xacro:base 
+    length="${base_length}" 
+    width="${base_width}" 
+    height="${base_height}" 
+    mass="${base_mass}" 
+    material="${base_material}" />
+
+</robot>
