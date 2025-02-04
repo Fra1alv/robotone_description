@@ -1,9 +1,13 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotone_wheel">
 
-  <!-- Include component macros -->
-  <xacro:include filename="$(find robotone_description)/urdf/include/robotone_inertial.urdf.xacro"/>
+<!--  Macro to crate a wheel link and its joints
 
+      params:
+      - config: dictionary of wheel properties;
+      - side: side of the wheel;
+      - position: position of the wheel;
+-->
   <xacro:macro name="wheel" params="config side position">
     <!-- Setup the variable name-->
     <xacro:property name = "prefix"  value="${position}_${side}"/>
@@ -38,6 +42,7 @@
           <material name="dark_gray" />
         </visual>
       </xacro:if>
+   
       <!-- If the mesh is empty-->
       <xacro:if value="${config.mesh == ''}">
         <visual>
@@ -48,6 +53,7 @@
            <material name="dark_gray"/>
         </visual>
       </xacro:if>
+   
       <!-- Call macro Inertia-->
       <xacro:cylinder_inertia m="${config.mass}"
                               r="${config.radius}"
@@ -55,6 +61,7 @@
                               o_xyz="0.0 0.0 0.0"
                               o_rpy="${PI/2.0} 0.0 0.0">
       </xacro:cylinder_inertia>
+   
       <!-- Setup colision-->
       <collision>
         <origin xyz="0.0 0.0 0.0" rpy="${PI/2} 0.0 0.0"/>
@@ -72,6 +79,7 @@
       <axis xyz="0.0 1.0 0.0" rpy="0.0 0.0 0.0"/>
     </joint>
 
+    <!-- Wheel transmission-->
     <transmission name="${prefix}_wheel_transmission">
       <type>transmission_interface/SimpleTransmission</type>
       <joint name="${prefix}_wheel_joint" >
@@ -83,5 +91,4 @@
       </actuator>
     </transmission>
   </xacro:macro>
-
-</robot>
+</robot> <!-- end macro-->

@@ -9,6 +9,7 @@
 
   <!-- Include component macros -->
   <xacro:include filename="$(find robotone_description)/urdf/include/robotone_material.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/include/robotone_inertial.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/base.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/base_footprint.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/wheel.urdf.xacro"/>
@@ -21,7 +22,6 @@
   <xacro:base_footprint config="${description_config['robotone']['wheels']}"/>
 
   <!-- Build the wheels-->
-
   <xacro:wheel  config="${description_config['robotone']['wheels']}"
                 side="left"
                 position="front"/>

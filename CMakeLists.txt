@@ -18,7 +18,7 @@ find_package(xacro REQUIRED)
 find_package(urdf REQUIRED)
 
 install(
-  DIRECTORY config launch meshes rviz urdf worlds
+  DIRECTORY config launch meshes rviz urdf
   DESTINATION share/${PROJECT_NAME}
 )
 
