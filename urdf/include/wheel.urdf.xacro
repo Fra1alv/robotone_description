@@ -73,22 +73,44 @@
 
     <!-- Setup joint-->
     <joint name="${prefix}_wheel" type="continuous">
-      <origin xyz="${reflect_position * config.wheelbase/2} ${reflect_side * config.track/2} ${config.vertical_offset}" rpy="0.0 0.0 0.0"/>
+      <origin xyz="${reflect_position * config.wheelbase/2} ${reflect_side * config.track/2} ${config.radius}" rpy="0.0 0.0 0.0"/>
       <parent link="base_link"/>
       <child link="${prefix}_wheel_link"/>
       <axis xyz="0.0 1.0 0.0" rpy="0.0 0.0 0.0"/>
     </joint>
 
+
+      <!-- Add Gazebo-Specific Configuration -->
+    <xacro:if value="${use_gazebo}">
+      <gazebo reference="${prefix}_wheel_link">
+        <material>Gazebo/Black</material>
+        <mu>0.8</mu>  <!-- Friction -->
+        <mu2>0.8</mu2>
+        <kp>1000000.0</kp>  <!-- Stiffness -->
+        <kd>10.0</kd>  <!-- Damping -->
+      </gazebo>
+
+      <!-- Wheel joint for Gazebo -->
+      <gazebo reference="${prefix}_wheel_joint">
+        <ode>
+          <fudge_factor>0.1</fudge_factor>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+        </ode>
+      </gazebo>
+    </xacro:if>
+
     <!-- Wheel transmission-->
     <transmission name="${prefix}_wheel_transmission">
       <type>transmission_interface/SimpleTransmission</type>
-      <joint name="${prefix}_wheel_joint" >
-        <hardwareInterface>hardware_interface/Velocity/JointInterface</hardwareInterface>
+      <joint name="${prefix}_wheel_joint">
+        <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
       </joint>
       <actuator name="${prefix}_motor">
         <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
         <mechanicalReduction>1</mechanicalReduction>
       </actuator>
     </transmission>
+
   </xacro:macro>
 </robot> <!-- end macro-->

@@ -5,7 +5,6 @@ robotone:
     mass: 2.637 # in kilograms
     wheelbase: 0.5120 # in meters
     track: 0.5708 # in meters
-    vertical_offset: 0.03282 # in meters
     mesh: "wheel.stl" # Name of the mesh file. if empty default is a red wheel.
 
   base:
