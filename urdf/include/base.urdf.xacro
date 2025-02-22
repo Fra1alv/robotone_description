@@ -10,7 +10,7 @@
       <!-- If there is a defined mesh-->
       <xacro:if value="${config.mesh != ''}">  
         <visual>
-          <origin xyz="0 0 0" rpy="0 0 0" />
+          <origin xyz="0 0 ${config.height}" rpy="0 0 0" />
           <geometry>
              <mesh filename="file://$(find robotone_description)/meshes/${config.mesh}" />
           </geometry>
