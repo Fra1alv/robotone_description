@@ -6,6 +6,7 @@ robotone:
     wheelbase: 0.5120 # in meters
     track: 0.5708 # in meters
     mesh: "wheel.stl" # Name of the mesh file. if empty default is a red wheel.
+    scale: 1
 
   base:
     length: 0.4 # in meters
