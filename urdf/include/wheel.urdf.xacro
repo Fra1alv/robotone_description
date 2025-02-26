@@ -35,7 +35,7 @@
       <!-- If is a defined mesh-->
       <xacro:if value="${config.mesh !=''}">
         <visual>
-          <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+          <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 ${PI/2 *(reflect_side - 1)}"/>
           <geometry>
              <mesh filename="file://$(find robotone_description)/meshes/${config.mesh}" scale="${config.scale} ${config.scale} ${config.scale}" />
           </geometry>
@@ -43,7 +43,7 @@
         </visual>
       </xacro:if>
    
-      <!-- If the mesh is empty-->
+      <!-- If mesh is empty-->
       <xacro:if value="${config.mesh == ''}">
         <visual>
           <origin xyz="0.0 0.0 0.0" rpy="${PI/2} 0.0 0.0"/>

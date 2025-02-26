@@ -10,7 +10,7 @@
       <!-- If there is a defined mesh-->
       <xacro:if value="${config.mesh != ''}">  
         <visual>
-          <origin xyz="0 0 ${config.height}" rpy="0 0 0" />
+          <origin xyz="0 0 ${config.vertical_offset}" rpy="0 0 0" />
           <geometry>
              <mesh filename="file://$(find robotone_description)/meshes/${config.mesh}" />
           </geometry>
@@ -20,6 +20,7 @@
       <!-- If there is no defined mesh-->
       <xacro:if value="${config.mesh == ''}">
         <visual>
+          <origin xyz="0.0 0.0 ${config.vertical_offset}" rpy="0.0 0.0 0.0" />
           <geometry>
             <box size="${config.length} ${config.width} ${config.height}"/>
           </geometry>  
@@ -28,7 +29,7 @@
       </xacro:if>
       <!-- Collision-->
       <collision>
-        <origin  xyz="${config.length/2} 0.0 ${config.height/4}" rpy="0.0 0.0 0.0"/>  
+        <origin  xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>  
         <geometry>
           <box size="${config.length} ${config.width} ${config.height/2}"/>  
         </geometry>
