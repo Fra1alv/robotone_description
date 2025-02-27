@@ -3,8 +3,8 @@ robotone:
     radius: 0.060 # in meters
     length: 0.032 # in meters
     mass: 2.637 # in kilograms
-    wheelbase: 0.336 # in meters
-    track: 0.360 # in meters
+    wheelbase: 0.288 # in meters
+    track: 0.354 # in meters
     mesh: "wheel.stl" # Name of the mesh file. if empty default is a red wheel.
     scale: 0.001
 
