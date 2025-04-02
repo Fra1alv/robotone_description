@@ -15,7 +15,7 @@
   <xacro:include filename="$(find robotone_description)/urdf/include/wheel.urdf.xacro"/>
 
   <!-- Gazebo simulation-->
-  <xacro:property name="use_gazebo" value="false"/>
+  <xacro:property name="use_gazebo" value="true"/>
 
   <!-- Build the base link -->
   <xacro:base config="${description_config['robotone']['base']}"/>
