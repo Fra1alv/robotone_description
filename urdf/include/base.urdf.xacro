@@ -33,6 +33,20 @@
         <geometry>
           <box size="${config.length} ${config.width} ${config.height/2}"/>  
         </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1000000.0</kp>
+              <kd>1.0</kd>
+            </ode>
+          </contact>
+        </surface>
       </collision>
       <!--Call inertia box-->
       <xacro:box_inertia  m="${config.mass}"
@@ -47,14 +61,6 @@
       <gazebo>
         <static>false</static>  <!-- Allow movement -->
         <selfCollide>true</selfCollide>  <!-- Enable self-collision -->
-        <mu>0.8</mu>  <!-- Friction -->
-        <kp>1000000.0</kp>  <!-- Stiffness -->
-        <kd>10.0</kd>  <!-- Damping -->
-      </gazebo>
-
-      <!-- Gazebo Plugin for ROS Control -->
-      <gazebo>
-        <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so"/>
       </gazebo>
     </xacro:if>
 

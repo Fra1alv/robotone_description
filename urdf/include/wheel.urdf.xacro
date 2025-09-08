@@ -68,11 +68,25 @@
         <geometry>
           <cylinder radius="${config.radius}" length="${config.length}"/>
         </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1000000.0</kp>
+              <kd>1.0</kd>
+            </ode>
+          </contact>
+        </surface>
       </collision>    
     </link> <!--end link-->
 
     <!-- Setup joint-->
-    <joint name="${prefix}_wheel" type="continuous">
+    <joint name="${prefix}_wheel_joint" type="continuous">
       <origin xyz="${reflect_position * config.wheelbase/2} ${reflect_side * config.track/2} ${config.radius}" rpy="0.0 0.0 0.0"/>
       <parent link="base_link"/>
       <child link="${prefix}_wheel_link"/>
@@ -80,16 +94,8 @@
     </joint>
 
 
-      <!-- Add Gazebo-Specific Configuration -->
+    <!-- Add Gazebo-Specific Configuration -->
     <xacro:if value="${use_gazebo}">
-      <gazebo reference="${prefix}_wheel_link">
-        <material>Gazebo/Black</material>
-        <mu>0.8</mu>  <!-- Friction -->
-        <mu2>0.8</mu2>
-        <kp>1000000.0</kp>  <!-- Stiffness -->
-        <kd>10.0</kd>  <!-- Damping -->
-      </gazebo>
-
       <!-- Wheel joint for Gazebo -->
       <gazebo reference="${prefix}_wheel_joint">
         <ode>
@@ -99,6 +105,7 @@
         </ode>
       </gazebo>
     </xacro:if>
+
 
     <!-- Wheel transmission-->
     <transmission name="${prefix}_wheel_transmission">
