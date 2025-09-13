@@ -64,7 +64,7 @@
    
       <!-- Setup colision-->
       <collision>
-        <origin xyz="0.0 0.0 0.0" rpy="${PI/2} 0.0 0.0"/>
+        <origin xyz="0.0 ${0.025 * reflect_side} 0.0" rpy="${PI/2} 0.0 0.0"/>
         <geometry>
           <cylinder radius="${config.radius}" length="${config.length}"/>
         </geometry>

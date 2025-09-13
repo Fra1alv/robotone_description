@@ -29,7 +29,7 @@
       </xacro:if>
       <!-- Collision-->
       <collision>
-        <origin  xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>  
+        <origin  xyz="0.0 0.0 ${config.vertical_offset}" rpy="0.0 0.0 0.0"/>  
         <geometry>
           <box size="${config.length} ${config.width} ${config.height/2}"/>  
         </geometry>
@@ -52,7 +52,8 @@
       <xacro:box_inertia  m="${config.mass}"
                           x="${config.length}"
                           y="${config.width}"
-                          z="${config.height}">
+                          z="${config.height/2}"
+                          o_xyz="0.0 0.0 ${config.vertical_offset}">
       </xacro:box_inertia>
     </link>
 
@@ -60,7 +61,7 @@
     <xacro:if value="${use_gazebo}">
       <gazebo>
         <static>false</static>  <!-- Allow movement -->
-        <selfCollide>true</selfCollide>  <!-- Enable self-collision -->
+        <selfCollide>false</selfCollide>  <!-- Enable self-collision -->
       </gazebo>
     </xacro:if>
 
