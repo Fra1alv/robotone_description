@@ -91,21 +91,9 @@
       <parent link="base_link"/>
       <child link="${prefix}_wheel_link"/>
       <axis xyz="0.0 1.0 0.0" rpy="0.0 0.0 0.0"/>
+      <limit effort="10.0" velocity="5.0"/>
+      <dynamics damping="0.1" friction="0.1"/>
     </joint>
-
-
-    <!-- Add Gazebo-Specific Configuration -->
-    <xacro:if value="${use_gazebo}">
-      <!-- Wheel joint for Gazebo -->
-      <gazebo reference="${prefix}_wheel_joint">
-        <ode>
-          <fudge_factor>0.1</fudge_factor>
-          <cfm>0.0</cfm>
-          <erp>0.2</erp>
-        </ode>
-      </gazebo>
-    </xacro:if>
-
 
     <!-- Wheel transmission-->
     <transmission name="${prefix}_wheel_transmission">

@@ -13,6 +13,7 @@
   <xacro:include filename="$(find robotone_description)/urdf/include/base.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/base_footprint.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/wheel.urdf.xacro"/>
+  <xacro:include filename="$(find robotone_description)/urdf/include/lidar.urdf.xacro"/>
 
   <!-- Gazebo simulation-->
   <xacro:property name="use_gazebo" value="true"/>
@@ -71,6 +72,9 @@
       <state_interface name="velocity"/>
     </joint>
   </ros2_control>
+
+  <!-- Build the LiDAR -->
+  <xacro:lidar config="${description_config['robotone']['lidar']}"/>
 
   <!-- Gazebo plugin for ROS 2 control -->
   <gazebo>

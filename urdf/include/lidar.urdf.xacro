@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotone_lidar">
+
+  <xacro:macro name="lidar" params="config">
+    <!-- LiDAR Link -->
+    <link name="lidar_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${config.radius}" length="${config.length}"/>
+        </geometry>
+        <material name="dark_gray"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${config.radius}" length="${config.length}"/>
+        </geometry>
+      </collision>
+      <xacro:cylinder_inertia m="${config.mass}" 
+                              r="${config.radius}" 
+                              l="${config.length}" 
+                              o_xyz="0 0 0" 
+                              o_rpy="0 0 0"/>
+    </link>
+
+    <!-- LiDAR Joint -->
+    <joint name="lidar_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_link"/>
+      <!-- Adjust XYZ to place it on top of your robot -->
+      <origin xyz="${config.offset_x} 0 ${config.offset_z}" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Gazebo Harmonic Sensor Configuration -->
+    <xacro:if value="${use_gazebo}">
+      <gazebo reference="lidar_link">
+        <sensor name="lidar_sensor" type="gpu_lidar">
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <update_rate>10.0</update_rate>
+          <topic>/scan</topic>
+          
+          <!-- Explicitly define both frame IDs to prevent TF errors in ROS 2 Jazzy and Gazebo Harmonic -->
+          <gz_frame_id>lidar_link</gz_frame_id>
+          <frame_id>lidar_link</frame_id>
+
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1.0</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.12</min>
+              <max>12.0</max>
+              <resolution>0.015</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </lidar>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+
+</robot>

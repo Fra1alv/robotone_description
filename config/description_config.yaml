@@ -16,3 +16,11 @@ robotone:
     mass: 5.0 # in kilograms
     mesh: "" # Name of the mesh file. if empty default is a red wheel.
 
+  lidar:
+    mass: 0.5 # in kilograms
+    radius: 0.05 # in meters
+    length: 0.1 # in meters
+    offset_x: 0.0 # in meters
+    offset_y: 0.0 # in meters
+    offset_z: 0.3 # in meters
+
