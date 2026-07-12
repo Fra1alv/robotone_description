@@ -15,6 +15,7 @@
   <xacro:include filename="$(find robotone_description)/urdf/include/wheel.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/lidar.urdf.xacro"/>
   <xacro:include filename="$(find robotone_description)/urdf/include/camera.urdf.xacro" />
+  <xacro:include filename="$(find robotone_description)/urdf/include/imu.urdf.xacro" />
 
   <!-- Gazebo simulation-->
   <xacro:property name="use_gazebo" value="true"/>
@@ -79,6 +80,9 @@
 
   <!-- Build the OAK-D Lite Camera -->
   <xacro:oakd_lite config="${description_config['robotone']['camera']}"/>
+
+  <!-- Build the IMU -->
+  <xacro:imu config="${description_config['robotone']['imu']}"/>
 
   <!-- Gazebo plugin for ROS 2 control -->
   <gazebo>
