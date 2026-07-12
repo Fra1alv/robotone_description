@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotone_camera">
+
+  <xacro:macro name="oakd_lite" params="config">
+    
+    <!-- Physical Camera Link -->
+    <link name="camera_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0175 0.091 0.028"/>
+        </geometry>
+        <material name="dark_gray"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0175 0.091 0.028"/>
+        </geometry>
+      </collision>
+      <!-- Optional: Adjust inertia macro if yours differs -->
+      <xacro:box_inertia m="0.061" x="0.0175" y="0.091" z="0.028" o_xyz="0 0 0"/>
+    </link>
+
+    <!-- Joint mounting to the chassis (Parses your YAML) -->
+    <joint name="camera_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="camera_link"/>
+      <origin xyz="${config['xyz']}" rpy="${config['rpy']}"/>
+    </joint>
+
+    <!-- The Optical Frame (Required for ORB-SLAM3) -->
+    <link name="camera_optical_frame"/>
+    
+    <joint name="camera_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child link="camera_optical_frame"/>
+      <origin xyz="0 0 0" rpy="${-PI/2} 0 ${-PI/2}"/>
+    </joint>
+
+    <!-- Gazebo Harmonic RGB-D Sensor -->
+    <xacro:if value="${use_gazebo}">
+      <gazebo reference="camera_link">
+        <sensor name="oakd_camera" type="rgbd_camera">
+          <always_on>true</always_on>
+          <update_rate>30.0</update_rate>
+          <visualize>true</visualize>
+          <topic>/oakd/camera</topic>
+          
+          <gz_frame_id>camera_optical_frame</gz_frame_id>
+          <frame_id>camera_optical_frame</frame_id>
+
+          <camera>
+            <horizontal_fov>1.274</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.2</near>
+              <far>15.0</far>
+            </clip>
+            <optical_frame_id>camera_optical_frame</optical_frame_id>
+          </camera>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+
+  </xacro:macro>
+</robot>

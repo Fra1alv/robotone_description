@@ -24,3 +24,6 @@ robotone:
     offset_y: 0.0 # in meters
     offset_z: 0.3 # in meters
 
+  camera:
+    xyz: "0.15 0.0 0.10"
+    rpy: "0.0 0.0 0.0"
