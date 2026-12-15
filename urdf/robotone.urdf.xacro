@@ -20,6 +20,11 @@
   <!-- Gazebo simulation (default) or the real robot: xacro robotone.urdf.xacro use_gazebo:=false -->
   <xacro:arg name="use_gazebo" default="true"/>
   <xacro:property name="use_gazebo" value="$(arg use_gazebo)"/>
+  <!-- Mesh location. On the real robot the URDF is generated on the robot's computer but also
+       shown in RViz on other machines, so use package:// (resolved on each machine). Gazebo
+       keeps the absolute file:// path it has always used. -->
+  <xacro:property name="mesh_uri"
+                  value="${'file://$(find robotone_description)/meshes' if use_gazebo else 'package://robotone_description/meshes'}"/>
   <xacro:property name="roboclaw" value="${description_config['robotone']['roboclaw']}"/>
 
   <!-- Build the base link -->

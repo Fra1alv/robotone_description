@@ -12,7 +12,7 @@
         <visual>
           <origin xyz="0 0 ${config.vertical_offset}" rpy="0 0 0" />
           <geometry>
-             <mesh filename="file://$(find robotone_description)/meshes/${config.mesh}" />
+             <mesh filename="${mesh_uri}/${config.mesh}" />
           </geometry>
           <material name="blue" />
         </visual>
