@@ -29,7 +29,7 @@
       <parent link="base_link"/>
       <child link="lidar_link"/>
       <!-- Adjust XYZ to place it on top of your robot -->
-      <origin xyz="${config.offset_x} 0 ${config.offset_z}" rpy="0 0 0"/>
+      <origin xyz="${config.offset_x} ${config.offset_y} ${config.offset_z}" rpy="0 0 ${config.get('offset_yaw', 0.0)}"/>
     </joint>
 
     <!-- Gazebo Harmonic Sensor Configuration -->
