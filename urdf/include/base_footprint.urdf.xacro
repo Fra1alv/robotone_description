@@ -2,14 +2,16 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotone_base_footprint">
 
   <xacro:macro name="base_footprint" params="config">      
-    <!-- Base footprint is on the ground under the robot -->
+    <!-- Base footprint is on the ground under the robot (REP 105). base_link is
+         already at ground level here (the wheel centers are one wheel radius
+         above it), so the footprint coincides with base_link. -->
     <link name="base_footprint"/>
-            
+
     <!-- base footprint Joint -->
     <joint name="base_footprint_joint" type="fixed">
       <parent link="base_link"/>
       <child link="base_footprint"/>
-      <origin xyz="0.0 0.0 ${config.radius}" rpy="0 0 0"/>  
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
     </joint>
   </xacro:macro>
 
