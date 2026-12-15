@@ -31,3 +31,18 @@ robotone:
   imu:
     xyz: "0.0 0.0 0.10"
     rpy: "0.0 0.0 0.0"
+
+  # Real robot motor controller (used when the URDF is built with use_gazebo:=false).
+  # See robotone_hardware/README.md for what each setting does.
+  roboclaw:
+    serial_port: "/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x7A-if00"
+    baud_rate: 38400           # S1/S2 UART only; ignored over USB
+    address: "0x80"            # Packet Serial address set in Motion Studio
+    control_mode: "velocity"   # "duty" (open loop) or "velocity" (encoders + tuned PID, done 2026-12-14)
+    max_wheel_velocity: 5.0    # duty: wheel rad/s at 100% duty. PLACEHOLDER: measure it
+    max_duty: 0.5              # duty: output limit 0..1, low for first tests
+    encoder_counts_per_rev: 1421  # velocity: counts per wheel rev (10 hand turns = 14207, 2026-12-14)
+    left_channel: 2            # left motors on M2, right motors on M1 (checked 2026-12-14)
+    invert_left: false
+    invert_right: false
+    serial_timeout: 0.5        # s without commands before the RoboClaw stops the motors

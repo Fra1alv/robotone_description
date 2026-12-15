@@ -17,8 +17,10 @@
   <xacro:include filename="$(find robotone_description)/urdf/include/camera.urdf.xacro" />
   <xacro:include filename="$(find robotone_description)/urdf/include/imu.urdf.xacro" />
 
-  <!-- Gazebo simulation-->
-  <xacro:property name="use_gazebo" value="true"/>
+  <!-- Gazebo simulation (default) or the real robot: xacro robotone.urdf.xacro use_gazebo:=false -->
+  <xacro:arg name="use_gazebo" default="true"/>
+  <xacro:property name="use_gazebo" value="$(arg use_gazebo)"/>
+  <xacro:property name="roboclaw" value="${description_config['robotone']['roboclaw']}"/>
 
   <!-- Build the base link -->
   <xacro:base config="${description_config['robotone']['base']}"/>
@@ -44,13 +46,32 @@
                 position="rear"/>
 
 
-  <ros2_control name="gz_ros2_control" type="system">
-    <hardware>
-      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
-      <param name="robot_description" type="string">robot_description</param>
-      <param name="update_rate" type="double">100.0</param>
-      <param name="use_sim_time" type="bool">true</param>
-    </hardware>
+  <ros2_control name="${'gz_ros2_control' if use_gazebo else 'robotone_hardware'}" type="system">
+    <xacro:if value="${use_gazebo}">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        <param name="robot_description" type="string">robot_description</param>
+        <param name="update_rate" type="double">100.0</param>
+        <param name="use_sim_time" type="bool">true</param>
+      </hardware>
+    </xacro:if>
+    <xacro:unless value="${use_gazebo}">
+      <!-- Real robot: RoboClaw settings live in config/description_config.yaml (robotone.roboclaw) -->
+      <hardware>
+        <plugin>robotone_hardware/RobotoneSystem</plugin>
+        <param name="serial_port">${roboclaw['serial_port']}</param>
+        <param name="baud_rate">${roboclaw['baud_rate']}</param>
+        <param name="address">${roboclaw['address']}</param>
+        <param name="control_mode">${roboclaw['control_mode']}</param>
+        <param name="max_wheel_velocity">${roboclaw['max_wheel_velocity']}</param>
+        <param name="max_duty">${roboclaw['max_duty']}</param>
+        <param name="encoder_counts_per_rev">${roboclaw['encoder_counts_per_rev']}</param>
+        <param name="left_channel">${roboclaw['left_channel']}</param>
+        <param name="invert_left">${roboclaw['invert_left']}</param>
+        <param name="invert_right">${roboclaw['invert_right']}</param>
+        <param name="serial_timeout">${roboclaw['serial_timeout']}</param>
+      </hardware>
+    </xacro:unless>
 
     <!-- Joint definitions -->
     <joint name="front_left_wheel_joint">
@@ -85,13 +106,15 @@
   <xacro:imu config="${description_config['robotone']['imu']}"/>
 
   <!-- Gazebo plugin for ROS 2 control -->
-  <gazebo>
-    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-      <parameters>$(find robotone_controller)/config/controllers.yaml</parameters>
-      <controller_manager_node_name>controller_manager</controller_manager_node_name>
-      <use_sim_time>true</use_sim_time>
-    </plugin>
-  </gazebo>
+  <xacro:if value="${use_gazebo}">
+    <gazebo>
+      <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find robotone_controller)/config/controllers.yaml</parameters>
+        <controller_manager_node_name>controller_manager</controller_manager_node_name>
+        <use_sim_time>true</use_sim_time>
+      </plugin>
+    </gazebo>
+  </xacro:if>
 
 
 </robot>
