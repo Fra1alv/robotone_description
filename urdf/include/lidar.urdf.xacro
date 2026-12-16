@@ -4,6 +4,7 @@
   <xacro:macro name="lidar" params="config">
     <!-- LiDAR Link -->
     <link name="lidar_link">
+      <xacro:if value="${config.get('show_shape', True)}">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>
@@ -11,6 +12,7 @@
         </geometry>
         <material name="dark_gray"/>
       </visual>
+      </xacro:if>
       <collision>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>

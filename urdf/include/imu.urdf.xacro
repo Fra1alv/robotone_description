@@ -4,11 +4,13 @@
 
     <!-- The Physical Link -->
     <link name="imu_link">
+      <xacro:if value="${config.get('show_shape', True)}">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry><box size="0.02 0.02 0.01"/></geometry>
         <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
       </visual>
+      </xacro:if>
       <collision>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry><box size="0.02 0.02 0.01"/></geometry>

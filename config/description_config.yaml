@@ -3,7 +3,9 @@ robotone:
     radius: 0.060 # in meters
     length: 0.032 # in meters
     mass: 2.637 # in kilograms
-    wheelbase: 0.288 # in meters
+    wheelbase: 0.240 # in meters, front axle to rear axle
+    # Between the inner faces of the left and right wheels (the wheel mesh starts there and goes
+    # outwards). Wheel centers are 0.386 apart, the outer faces 0.418.
     track: 0.354 # in meters
     mesh: "wheel.stl" # Name of the mesh file. if empty default is a red wheel.
     scale: 0.001
@@ -12,14 +14,19 @@ robotone:
     length: 0.360 # in meters
     width: 0.336 # in meters
     height: 0.048 # in meters
-    vertical_offset: 0.060 #in meters
+    vertical_offset: 0.062 #in meters, middle of the frame above the ground
     mass: 5.0 # in kilograms
-    mesh: "" # Name of the mesh file. if empty default is a red wheel.
+    # Whole robot body without wheels and cables, exported in color from CAD/RobotONe.FCStd.
+    # Its origin is base_link (robot center, on the ground). If empty, a blue box is shown.
+    mesh: "robot_body.dae"
 
   lidar:
+    show_shape: false # the LiDAR is already part of robot_body.dae
     mass: 0.5 # in kilograms
     radius: 0.05 # in meters
     length: 0.1 # in meters
+    # OLD mount, still the one that matches the real robot. When the LiDAR sits on the new printed
+    # tower: offset_y becomes 0.0, and offset_z and offset_yaw must be measured again.
     # Measured on the real robot (2026-12-15): 18 cm from front and back,
     # 15 cm from the left edge and 17 cm from the right, head 23 cm above the
     # ground (base_link is at ground level).
@@ -31,11 +38,15 @@ robotone:
     offset_yaw: -1.5708 # in radians
 
   camera:
-    xyz: "0.15 0.0 0.10"
-    rpy: "0.0 0.0 0.0"
+    show_shape: false # already part of robot_body.dae
+    # Center of the camera's front glass in the CAD; the bracket tilts it 10 deg up.
+    xyz: "0.179 0.0 0.1155"
+    rpy: "0.0 -0.1745 0.0"
 
   imu:
-    xyz: "0.0 0.0 0.10"
+    show_shape: false # already part of robot_body.dae
+    # Planned place under the LiDAR tower (CAD). Check the axis arrows on the real board.
+    xyz: "-0.001 0.0 0.097"
     rpy: "0.0 0.0 0.0"
 
   # Real robot motor controller (used when the URDF is built with use_gazebo:=false).

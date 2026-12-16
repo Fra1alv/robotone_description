@@ -10,11 +10,11 @@
       <!-- If there is a defined mesh-->
       <xacro:if value="${config.mesh != ''}">  
         <visual>
-          <origin xyz="0 0 ${config.vertical_offset}" rpy="0 0 0" />
+          <!-- The mesh is drawn in base_link coordinates and brings its own colors -->
+          <origin xyz="0 0 0" rpy="0 0 0" />
           <geometry>
              <mesh filename="${mesh_uri}/${config.mesh}" />
           </geometry>
-          <material name="blue" />
         </visual>
       </xacro:if>
       <!-- If there is no defined mesh-->
