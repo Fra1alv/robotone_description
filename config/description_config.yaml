@@ -60,3 +60,7 @@ robotone:
     invert_left: false
     invert_right: false
     serial_timeout: 0.5        # s without commands before the RoboClaw stops the motors
+    # Measured 2026-12-16, wheels in the air: the motors follow within 0.01 s, largest error 0.1 rad.
+    motor_response_min: 0.0    # s until a healthy motor has 63 % of a new speed: the fastest ...
+    motor_response_max: 0.05   # ... and the slowest (some reserve for the load on the floor)
+    max_position_error: 0.3    # wheel rad (0.3 = 1.8 cm) outside of what these two allow

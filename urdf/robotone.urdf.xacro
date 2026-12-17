@@ -75,6 +75,9 @@
         <param name="invert_left">${roboclaw['invert_left']}</param>
         <param name="invert_right">${roboclaw['invert_right']}</param>
         <param name="serial_timeout">${roboclaw['serial_timeout']}</param>
+        <param name="max_position_error">${roboclaw['max_position_error']}</param>
+        <param name="motor_response_min">${roboclaw['motor_response_min']}</param>
+        <param name="motor_response_max">${roboclaw['motor_response_max']}</param>
       </hardware>
     </xacro:unless>
 
