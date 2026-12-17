@@ -25,17 +25,14 @@ robotone:
     mass: 0.5 # in kilograms
     radius: 0.05 # in meters
     length: 0.1 # in meters
-    # OLD mount, still the one that matches the real robot. When the LiDAR sits on the new printed
-    # tower: offset_y becomes 0.0, and offset_z and offset_yaw must be measured again.
-    # Measured on the real robot (2026-12-15): 18 cm from front and back,
-    # 15 cm from the left edge and 17 cm from the right, head 23 cm above the
-    # ground (base_link is at ground level).
+    # On the printed tower, in the center of the robot (2026-12-16): the middle of the head is
+    # 23 cm above the ground (measured; base_link is at ground level), motor to the rear.
     offset_x: 0.0 # in meters
-    offset_y: 0.01 # in meters
+    offset_y: 0.0 # in meters
     offset_z: 0.23 # in meters
-    # The YDLIDAR X4's 0 deg points to the robot's right as mounted (tested
-    # 2026-12-15: box in front seen at +92 deg, box on the left at -173 deg).
-    offset_yaw: -1.5708 # in radians
+    # The YDLIDAR X4's 0 deg points straight ahead as mounted (tested 2026-12-16: box in front
+    # seen at +2 deg, which is within the accuracy of placing the box by hand).
+    offset_yaw: 0.0 # in radians
 
   camera:
     show_shape: false # already part of robot_body.dae
