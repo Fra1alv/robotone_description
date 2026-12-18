@@ -36,8 +36,8 @@ robotone:
 
   camera:
     show_shape: false # already part of robot_body.dae
-    # Center of the camera's front glass in the CAD; the bracket tilts it 10 deg up.
-    xyz: "0.179 0.0 0.1155"
+    # The middle lens in the CAD (bracket moved 24.4 mm forward, 2026-12-18); the bracket tilts it 10 deg up.
+    xyz: "0.206 0.0 0.1245"
     rpy: "0.0 -0.1745 0.0"
 
   imu:
